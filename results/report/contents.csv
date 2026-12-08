@@ -1,0 +1,21 @@
+figure,file,source
+Figure 1,Fig01_problem.png,results/diagrams/diagram_problem.png
+Figure 2,Fig02_models.png,results/diagrams/diagram_models.png
+Figure 3,Fig03_consistency_loss.png,results/diagrams/diagram_consistency_loss.png
+Figure 4,Fig04_convergence.png,results/figures/fig_convergence.png
+Figure 5,Fig05_gain.png,results/figures/fig_gain.png
+Figure 6,Fig06_importance_landscape.png,results/figures/fig_importance_landscape.png
+Figure 7,Fig07_error_by_rul.png,results/figures/fig_error_by_rul.png
+Figure 8,Fig08_consistency_sweep.png,results/figures/fig_consistency_sweep.png
+Figure A1,FigA01_cv_vs_test.png,results/figures/fig_cv_vs_test.png
+Figure A2,FigA02_pred_vs_true.png,results/figures/fig_pred_vs_true.png
+Figure A3,FigA03_consistency.png,results/figures/fig_consistency.png
+Figure S1,FigS01_sensor_map.png,results/eda/fig_eda_sensor_map.png
+Figure S2,FigS02_protocol.png,results/diagrams/diagram_protocol.png
+Figure S3,FigS03_random_configs.png,results/figures/fig_random_configs.png
+Figure S4,FigS04_rul_map_xgb.png,results/figures/fig_rul_map_xgb.png
+Figure S5,FigS05_rul_map_rf.png,results/figures/fig_rul_map_rf.png
+Figure S6,FigS06_rul_map_cnn.png,results/figures/fig_rul_map_cnn.png
+Figure S7,FigS07_rul_map_lstm.png,results/figures/fig_rul_map_lstm.png
+Figure S8,FigS08_sensor_importance.png,results/figures/fig_sensor_importance.png
+Figure S9,FigS09_rul_map_consistency.png,results/figures/fig_rul_map_consistency.png

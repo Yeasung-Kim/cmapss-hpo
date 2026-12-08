@@ -1,0 +1,51 @@
+# Experiment protocol, version 2 (see PROTOCOL.md for the amendment log).
+# Frozen at Freeze 1: change nothing here after the first official study has started.
+# The blocks marked [study] are part of the study fingerprint: studies and baselines
+# computed under different values are refused instead of being mixed.
+
+protocol_version: 2                # [study]
+subset: FD001                      # [study]
+data_dir: data/raw
+
+# Target: RUL_t = min(T_end - t, rul_cap). The cap is fixed, never tuned.
+rul_cap: 125                       # [study]
+
+# Causal sliding windows: the window ending at cycle t holds cycles t-29 ... t.
+window: 30                         # [study]
+
+# 14 informative sensors. The 7 sensors below have at most 2 distinct values in the FD001
+# training data and are dropped. The 3 operational settings are not inputs either: FD001
+# has a single operating condition.
+sensors: [s2, s3, s4, s7, s8, s9, s11, s12, s13, s14, s15, s17, s20, s21]   # [study]
+dropped_sensors: [s1, s5, s6, s10, s16, s18, s19]
+
+cv:                                # [study]
+  n_folds: 5
+  fold_seed: 0
+  folds_file: data/folds.json      # engine ids per fold; its content is fingerprinted
+
+model_seed: 0                      # [study] model seed inside every CV run (baselines and trials)
+
+nn_training:                       # [study] fixed recipe shared by the CNN and the LSTM
+  max_epochs: 100
+  patience: 10                     # early stopping on the validation fold (CV only)
+  grad_clip: 5.0                   # gradient-norm clipping
+
+hpo:
+  n_trials: 50                     # finished trials per study (checked before the test evaluation)
+  n_startup_trials: 10             # [study] random trials before TPE starts modelling
+  pruner: none                     # main studies evaluate all five folds of every trial
+  samplers: [tpe, random]
+  sampler_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]   # 10 independent searches per model and sampler
+
+final_eval:                        # analysis rules, frozen before the test set is opened
+  refit_seeds: [0, 1, 2, 3, 4]
+  n_bootstrap: 2000
+  rul_bins: [0, 30, 80, 1000]      # bins (0,30], (30,80], (80,inf) on true RUL
+  late_threshold: 10               # "late by more than 10 cycles" share (analysis threshold only)
+
+wandb:
+  project: cmapss-hpo
+  entity: null  # your W&B username or team
+  per_trial_seeds: [0]             # searches with this seed log one W&B run per trial;
+                                   # every study also logs one run with its full history

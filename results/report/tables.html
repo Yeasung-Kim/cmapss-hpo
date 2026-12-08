@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tables of the report</title><style>body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;margin:24px}table{border-collapse:collapse;margin:0 0 28px 0}th,td{border:1px solid #000;padding:3px 7px;text-align:center;vertical-align:top}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}caption{caption-side:top;text-align:left;padding:0 0 6px 0}</style></head><body>
+<table><caption><b>Table 1.</b> Search space and default value of every tuned hyperparameter. The networks with the consistency loss use the search space of their base network and the weight of the loss.</caption>
+<tr><th>Model</th><th>Hyperparameter</th><th>Range or choices</th><th>Scale</th><th>Default</th></tr>
+<tr><td>Random forest</td><td>n_estimators</td><td>100 to 800, step 50</td><td>linear, integer</td><td>100</td></tr>
+<tr><td></td><td>max_depth</td><td>4 to 64</td><td>linear, integer</td><td>none (no limit)</td></tr>
+<tr><td></td><td>min_samples_leaf</td><td>1 to 32</td><td>log, integer</td><td>1</td></tr>
+<tr><td></td><td>max_features</td><td>0.1 to 1</td><td>linear</td><td>1</td></tr>
+<tr><td>XGBoost</td><td>learning_rate</td><td>0.01 to 0.3</td><td>log</td><td>0.3</td></tr>
+<tr><td></td><td>n_estimators</td><td>100 to 1500</td><td>log, integer</td><td>100</td></tr>
+<tr><td></td><td>max_depth</td><td>2 to 10</td><td>linear, integer</td><td>6</td></tr>
+<tr><td></td><td>min_child_weight</td><td>1 to 20</td><td>log</td><td>1</td></tr>
+<tr><td></td><td>subsample</td><td>0.5 to 1</td><td>linear</td><td>1</td></tr>
+<tr><td></td><td>colsample_bytree</td><td>0.4 to 1</td><td>linear</td><td>1</td></tr>
+<tr><td></td><td>reg_lambda</td><td>0.001 to 10</td><td>log</td><td>1</td></tr>
+<tr><td>1D-CNN</td><td>n_conv_layers</td><td>1 to 4</td><td>linear, integer</td><td>2</td></tr>
+<tr><td></td><td>n_filters</td><td>16, 32, 64</td><td>choice</td><td>32</td></tr>
+<tr><td></td><td>kernel_size</td><td>3, 5, 7, 9</td><td>choice</td><td>5</td></tr>
+<tr><td></td><td>dense_units</td><td>32, 64, 128</td><td>choice</td><td>64</td></tr>
+<tr><td></td><td>dropout</td><td>0 to 0.5</td><td>linear</td><td>0.2</td></tr>
+<tr><td></td><td>learning_rate</td><td>0.0001 to 0.01</td><td>log</td><td>0.001</td></tr>
+<tr><td></td><td>batch_size</td><td>64, 128, 256, 512</td><td>choice</td><td>256</td></tr>
+<tr><td>LSTM</td><td>n_layers</td><td>1 to 3</td><td>linear, integer</td><td>2</td></tr>
+<tr><td></td><td>hidden_size</td><td>32, 64, 128</td><td>choice</td><td>64</td></tr>
+<tr><td></td><td>bidirectional</td><td>no, yes</td><td>choice</td><td>no</td></tr>
+<tr><td></td><td>dense_units</td><td>32, 64, 128</td><td>choice</td><td>64</td></tr>
+<tr><td></td><td>dropout</td><td>0 to 0.5</td><td>linear</td><td>0.2</td></tr>
+<tr><td></td><td>learning_rate</td><td>0.0001 to 0.01</td><td>log</td><td>0.001</td></tr>
+<tr><td></td><td>batch_size</td><td>64, 128, 256, 512</td><td>choice</td><td>256</td></tr>
+<tr><td>1D-CNN and LSTM with the consistency loss</td><td>consistency_weight</td><td>0.01 to 100</td><td>log</td><td>none (base network)</td></tr>
+</table>
+<table><caption><b>Table 2.</b> Cross-validation (CV) and test performance of the default and the tuned configurations. Tuned rows are the mean over 10 searches and 5 refits of the best configuration of each search (± standard deviation across the searches; for the default, across the refits). The test RMSE is measured against the true RUL and, for comparison with the literature, against the RUL capped at 125 cycles. ΔRMSE is the test RMSE of the default minus that of the tuned configurations, with the 95% confidence interval from 2,000 bootstrap resamples of the test engines.</caption>
+<tr><th>Model</th><th>Configuration</th><th>CV RMSE</th><th>Test RMSE</th><th>Test RMSE, capped truth</th><th>NASA score</th><th>ΔRMSE vs default [95% CI]</th><th>Improved</th><th>Compute per search (min)</th></tr>
+<tr><td>Random forest</td><td>Default</td><td>14.03</td><td>13.41 ± 0.27</td><td>12.12</td><td>256</td><td></td><td></td><td></td></tr>
+<tr><td></td><td>TPE</td><td>13.56 ± 0.01</td><td>13.03 ± 0.06</td><td>11.69</td><td>237</td><td>+0.38 [−0.21, +0.99]</td><td>10/10</td><td>55.8</td></tr>
+<tr><td></td><td>Random search</td><td>13.57 ± 0.01</td><td>13.00 ± 0.05</td><td>11.63</td><td>234</td><td>+0.42 [−0.21, +1.07]</td><td>10/10</td><td>70.9</td></tr>
+<tr><td>XGBoost</td><td>Default</td><td>14.42</td><td>15.47 ± 0.00</td><td>14.14</td><td>347</td><td></td><td></td><td></td></tr>
+<tr><td></td><td>TPE</td><td>12.99 ± 0.02</td><td>13.03 ± 0.06</td><td>11.68</td><td>236</td><td>+2.44 [+1.12, +3.76]</td><td>10/10</td><td>10.7</td></tr>
+<tr><td></td><td>Random search</td><td>13.08 ± 0.05</td><td>13.13 ± 0.07</td><td>11.78</td><td>239</td><td>+2.34 [+1.07, +3.61]</td><td>10/10</td><td>15.5</td></tr>
+<tr><td>1D-CNN</td><td>Default</td><td>15.86</td><td>16.69 ± 0.32</td><td>15.48</td><td>490</td><td></td><td></td><td></td></tr>
+<tr><td></td><td>TPE</td><td>13.96 ± 0.12</td><td>15.39 ± 0.25</td><td>14.04</td><td>371</td><td>+1.30 [+0.46, +2.12]</td><td>10/10</td><td>44.6</td></tr>
+<tr><td></td><td>Random search</td><td>14.19 ± 0.13</td><td>15.49 ± 0.40</td><td>14.12</td><td>381</td><td>+1.20 [+0.40, +1.96]</td><td>10/10</td><td>46.2</td></tr>
+<tr><td>LSTM</td><td>Default</td><td>14.16</td><td>15.77 ± 0.33</td><td>14.20</td><td>393</td><td></td><td></td><td></td></tr>
+<tr><td></td><td>TPE</td><td>12.99 ± 0.15</td><td>15.00 ± 0.42</td><td>13.85</td><td>423</td><td>+0.77 [−0.42, +1.90]</td><td>9/10</td><td>84.4</td></tr>
+<tr><td></td><td>Random search</td><td>13.23 ± 0.10</td><td>14.88 ± 0.26</td><td>13.67</td><td>399</td><td>+0.89 [−0.21, +1.95]</td><td>10/10</td><td>80.9</td></tr>
+<tr><td>1D-CNN + consistency loss</td><td>TPE</td><td>14.07 ± 0.09</td><td>15.38 ± 0.35</td><td>14.09</td><td>395</td><td>+1.32 [+0.58, +2.04]</td><td>10/10</td><td>81.0</td></tr>
+<tr><td>LSTM + consistency loss</td><td>TPE</td><td>13.05 ± 0.20</td><td>15.08 ± 0.44</td><td>13.92</td><td>436</td><td>+0.69 [−0.49, +1.84]</td><td>10/10</td><td>155.2</td></tr>
+</table>
+<table><caption><b>Table 3.</b> Paired comparison of TPE and random search over 10 seeds (Wilcoxon signed-rank test). A positive difference of the test RMSE means that TPE is better.</caption>
+<tr><th>Model</th><th>Pairs</th><th>Best CV RMSE, TPE</th><th>Best CV RMSE, Random</th><th>CV: TPE better</th><th>CV: p</th><th>Test RMSE, Random − TPE [95% CI]</th><th>Test: TPE better</th><th>Test: p</th></tr>
+<tr><td>Random forest</td><td>10</td><td>13.561 ± 0.011</td><td>13.573 ± 0.012</td><td>7/10</td><td>0.049</td><td>−0.04 [−0.12, +0.05]</td><td>3/10</td><td>0.160</td></tr>
+<tr><td>XGBoost</td><td>10</td><td>12.989 ± 0.018</td><td>13.081 ± 0.052</td><td>10/10</td><td>0.002</td><td>+0.10 [−0.01, +0.22]</td><td>9/10</td><td>0.004</td></tr>
+<tr><td>1D-CNN</td><td>10</td><td>13.956 ± 0.124</td><td>14.188 ± 0.129</td><td>9/10</td><td>0.006</td><td>+0.10 [−0.06, +0.25]</td><td>7/10</td><td>0.275</td></tr>
+<tr><td>LSTM</td><td>10</td><td>12.986 ± 0.145</td><td>13.231 ± 0.105</td><td>9/10</td><td>0.010</td><td>−0.12 [−0.32, +0.09]</td><td>3/10</td><td>0.275</td></tr>
+</table>
+<table><caption><b>Table A1.</b> Tuned networks without and with the consistency loss (mean ± standard deviation over 10 searches; p from the Mann-Whitney U test).</caption>
+<tr><th>Model</th><th>Metric</th><th>Default</th><th>Tuned</th><th>Tuned + consistency loss</th><th>p</th></tr>
+<tr><td>1D-CNN</td><td>Test RMSE (cycles)</td><td>16.69</td><td>15.39 ± 0.25</td><td>15.38 ± 0.35</td><td>0.678</td></tr>
+<tr><td></td><td>NASA score</td><td>490</td><td>371 ± 29</td><td>395 ± 84</td><td>0.970</td></tr>
+<tr><td></td><td>Late by &gt;10 cycles (%)</td><td>26.6</td><td>22.6 ± 2.1</td><td>24.0 ± 3.5</td><td>0.405</td></tr>
+<tr><td></td><td>RMSE over all observed cycles, capped truth (cycles)</td><td>16.32</td><td>14.83 ± 0.40</td><td>14.86 ± 0.53</td><td>1.000</td></tr>
+<tr><td></td><td>RMS violation of the admissible rate (cycles/step)</td><td>2.932</td><td>3.494 ± 0.462</td><td>3.175 ± 0.651</td><td>0.273</td></tr>
+<tr><td></td><td>Steps violating by &gt;1 cycle (%)</td><td>55.8</td><td>59.0 ± 4.8</td><td>55.5 ± 8.7</td><td>0.273</td></tr>
+<tr><td></td><td>ΔRMSE, tuned − with loss [95% CI]</td><td></td><td></td><td>+0.02 [−0.20, +0.25]</td><td></td></tr>
+<tr><td></td><td>Tuned weight λ, median [min, max]</td><td></td><td></td><td>0.148 [0.0685, 2.55]</td><td></td></tr>
+<tr><td>LSTM</td><td>Test RMSE (cycles)</td><td>15.77</td><td>15.00 ± 0.42</td><td>15.08 ± 0.44</td><td>0.623</td></tr>
+<tr><td></td><td>NASA score</td><td>393</td><td>423 ± 54</td><td>436 ± 58</td><td>0.623</td></tr>
+<tr><td></td><td>Late by &gt;10 cycles (%)</td><td>17.8</td><td>22.8 ± 3.0</td><td>23.5 ± 2.3</td><td>0.345</td></tr>
+<tr><td></td><td>RMSE over all observed cycles, capped truth (cycles)</td><td>16.14</td><td>14.29 ± 0.35</td><td>14.30 ± 0.28</td><td>0.970</td></tr>
+<tr><td></td><td>RMS violation of the admissible rate (cycles/step)</td><td>2.025</td><td>3.183 ± 0.164</td><td>2.944 ± 0.264</td><td>0.038</td></tr>
+<tr><td></td><td>Steps violating by &gt;1 cycle (%)</td><td>39.0</td><td>52.3 ± 3.0</td><td>49.8 ± 2.4</td><td>0.045</td></tr>
+<tr><td></td><td>ΔRMSE, tuned − with loss [95% CI]</td><td></td><td></td><td>−0.08 [−0.26, +0.11]</td><td></td></tr>
+<tr><td></td><td>Tuned weight λ, median [min, max]</td><td></td><td></td><td>0.135 [0.0219, 0.393]</td><td></td></tr>
+</table>
+</body></html>

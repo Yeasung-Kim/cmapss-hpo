@@ -1,0 +1,49 @@
+# Pre-registered Optuna search spaces (part of Freeze 1).
+# type: int | float | categorical ; log: true samples on a log scale.
+# Every default in baselines.yaml lies inside its search space.
+
+rf:
+  n_estimators:     {type: int, low: 100, high: 800, step: 50}
+  # Fully grown default trees were 30-63 levels deep in 1,000 trees (5 folds and 5 seeds on
+  # all engines), so max_depth = 64 leaves the default (no limit) unchanged.
+  max_depth:        {type: int, low: 4, high: 64}
+  min_samples_leaf: {type: int, low: 1, high: 32, log: true}
+  max_features:     {type: float, low: 0.1, high: 1.0}
+
+xgb:
+  learning_rate:    {type: float, low: 0.01, high: 0.3, log: true}
+  n_estimators:     {type: int, low: 100, high: 1500, log: true}
+  max_depth:        {type: int, low: 2, high: 10}
+  min_child_weight: {type: float, low: 1.0, high: 20.0, log: true}
+  subsample:        {type: float, low: 0.5, high: 1.0}
+  colsample_bytree: {type: float, low: 0.4, high: 1.0}
+  reg_lambda:       {type: float, low: 0.001, high: 10.0, log: true}
+
+cnn: &cnn
+  n_conv_layers:    {type: int, low: 1, high: 4}
+  n_filters:        {type: categorical, choices: [16, 32, 64]}
+  kernel_size:      {type: categorical, choices: [3, 5, 7, 9]}
+  dense_units:      {type: categorical, choices: [32, 64, 128]}
+  dropout:          {type: float, low: 0.0, high: 0.5}
+  learning_rate:    {type: float, low: 0.0001, high: 0.01, log: true}
+  batch_size:       {type: categorical, choices: [64, 128, 256, 512]}
+
+lstm: &lstm
+  n_layers:         {type: int, low: 1, high: 3}
+  hidden_size:      {type: categorical, choices: [32, 64, 128]}
+  bidirectional:    {type: categorical, choices: [false, true]}
+  dense_units:      {type: categorical, choices: [32, 64, 128]}
+  dropout:          {type: float, low: 0.0, high: 0.5}
+  learning_rate:    {type: float, low: 0.0001, high: 0.01, log: true}
+  batch_size:       {type: categorical, choices: [64, 128, 256, 512]}
+
+# Optional extension E: the same networks with a degradation-consistency loss whose
+# weight is tuned. The weight is dimensionless: 1 means a one-cycle violation of the
+# admissible RUL rate costs as much as a one-cycle prediction error.
+cnn_phys:
+  <<: *cnn
+  consistency_weight: {type: float, low: 0.01, high: 100.0, log: true}
+
+lstm_phys:
+  <<: *lstm
+  consistency_weight: {type: float, low: 0.01, high: 100.0, log: true}

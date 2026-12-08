@@ -1,0 +1,52 @@
+{
+  "utc": "2026-11-20T08:36:05+00:00",
+  "git_commit": "acef066",
+  "git_dirty": false,
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "optuna": "5.0.0",
+    "torch": "2.15.0+cu134",
+    "wandb": "0.31.0"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+    "cpu_count": 16,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "13.4"
+  },
+  "device": "cuda",
+  "torch_threads": 8,
+  "determinism": {
+    "cnn": {
+      "max_abs_diff_cycles": 0.0,
+      "identical": true,
+      "seconds_per_epoch": 0.19453114001080393,
+      "finite": true
+    },
+    "lstm": {
+      "max_abs_diff_cycles": 0.0,
+      "identical": true,
+      "seconds_per_epoch": 0.3077560999896377,
+      "finite": true
+    },
+    "cnn + consistency loss": {
+      "max_abs_diff_cycles": 0.0,
+      "identical": true,
+      "seconds_per_epoch": 0.39381217998452483,
+      "finite": true
+    },
+    "lstm + consistency loss": {
+      "max_abs_diff_cycles": 0.0,
+      "identical": true,
+      "seconds_per_epoch": 0.5883703799918294,
+      "finite": true
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "rf",
+  "config": "default",
+  "params": {
+    "n_estimators": 100,
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "max_features": 1.0
+  },
+  "seed": 0,
+  "study_fingerprint": "6f7db1f8dd1d84e4",
+  "device": "cpu",
+  "cv_rmse": 14.028905160690263,
+  "cv_rmse_std": 0.36380017657190067,
+  "cv_mae": 10.378444500222702,
+  "fit_time_s": 41.87769290036522,
+  "fold_rmse": [
+    14.125765025037238,
+    14.033491964645535,
+    13.489421082613879,
+    14.612182368290823,
+    13.883665362863843
+  ],
+  "fold_mae": [
+    10.463152667423381,
+    10.609840291398152,
+    9.765674939467313,
+    10.93879786036036,
+    10.114756742464305
+  ],
+  "utc": "2026-11-20T06:47:44+00:00",
+  "git_commit": "fd324d0",
+  "git_dirty": false,
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "optuna": "5.0.0",
+    "torch": "2.15.0+cu134",
+    "wandb": "0.31.0"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+    "cpu_count": 16,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "13.4"
+  }
+}

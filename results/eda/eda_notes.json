@@ -1,0 +1,16 @@
+{
+  "rul_cap": 125,
+  "n_engines": 100,
+  "sensor_panels": [
+    "s2",
+    "s3",
+    "s4",
+    "s7",
+    "s11",
+    "s12"
+  ],
+  "n_engines_in_sensor_panels": 12,
+  "map_x_max": 200,
+  "map_early_from": 150,
+  "n_engines_at_map_x_max": 46
+}

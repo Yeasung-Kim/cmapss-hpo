@@ -1,0 +1,79 @@
+{
+  "study": "fd001-cnn_phys-tpe-s9",
+  "model": "cnn_phys",
+  "sampler": "tpe",
+  "sampler_seed": 9,
+  "pruner": "none",
+  "study_fingerprint": "6f7db1f8dd1d84e4",
+  "best_value": 14.110142262994078,
+  "best_trial": 49,
+  "best_params": {
+    "n_conv_layers": 1,
+    "n_filters": 64,
+    "kernel_size": 5,
+    "dense_units": 64,
+    "dropout": 0.09359840607672557,
+    "learning_rate": 0.00034916503882418526,
+    "batch_size": 256,
+    "consistency_weight": 0.1630116085470586
+  },
+  "best_user_attrs": {
+    "best_epochs": [
+      14,
+      16,
+      18,
+      8,
+      23
+    ],
+    "cv_mae": 10.409703485857849,
+    "cv_rmse": 14.110142262994078,
+    "cv_rmse_std": 0.7199803307179026,
+    "fit_time_s": 53.150580500252545,
+    "fold_mae": [
+      11.183549438383341,
+      11.047391107703048,
+      9.602031724677436,
+      10.749554905092326,
+      9.46599025343309
+    ],
+    "fold_rmse": [
+      14.323966830750587,
+      15.1106468920931,
+      13.232773596616113,
+      14.541070434543922,
+      13.342253560966675
+    ],
+    "median_best_epoch": 16,
+    "n_diverged_folds": 0
+  },
+  "n_complete": 50,
+  "n_pruned": 0,
+  "n_fail": 0,
+  "n_interrupted": 0,
+  "n_running": 0,
+  "n_diverged": 0,
+  "compute_time_s": 3650.4034444976132,
+  "wall_time_s": 3677.459393,
+  "utc": "2026-11-21T12:31:40+00:00",
+  "git_commit": "d83ed26",
+  "git_dirty": false,
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "optuna": "5.0.0",
+    "torch": "2.15.0+cu134",
+    "wandb": "0.31.0"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+    "cpu_count": 16,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "13.4"
+  }
+}

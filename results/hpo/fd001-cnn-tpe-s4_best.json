@@ -1,0 +1,78 @@
+{
+  "study": "fd001-cnn-tpe-s4",
+  "model": "cnn",
+  "sampler": "tpe",
+  "sampler_seed": 4,
+  "pruner": "none",
+  "study_fingerprint": "6f7db1f8dd1d84e4",
+  "best_value": 14.030389890015408,
+  "best_trial": 27,
+  "best_params": {
+    "n_conv_layers": 1,
+    "n_filters": 64,
+    "kernel_size": 3,
+    "dense_units": 32,
+    "dropout": 0.11621483727576568,
+    "learning_rate": 0.00010120816519782236,
+    "batch_size": 64
+  },
+  "best_user_attrs": {
+    "best_epochs": [
+      19,
+      12,
+      12,
+      19,
+      17
+    ],
+    "cv_mae": 10.248259166838231,
+    "cv_rmse": 14.030389890015408,
+    "cv_rmse_std": 0.8698143563962661,
+    "fit_time_s": 121.01342139975168,
+    "fold_mae": [
+      10.478233949280218,
+      11.21062957343475,
+      9.32335617486162,
+      10.355495229991664,
+      9.873580906622896
+    ],
+    "fold_rmse": [
+      13.832094390755792,
+      15.602931972481505,
+      12.934898216354872,
+      14.016951329064547,
+      13.765073541420316
+    ],
+    "median_best_epoch": 17,
+    "n_diverged_folds": 0
+  },
+  "n_complete": 50,
+  "n_pruned": 0,
+  "n_fail": 0,
+  "n_interrupted": 0,
+  "n_running": 0,
+  "n_diverged": 0,
+  "compute_time_s": 3215.1126737026498,
+  "wall_time_s": 3239.924172,
+  "utc": "2026-11-20T14:47:17+00:00",
+  "git_commit": "d83ed26",
+  "git_dirty": false,
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "optuna": "5.0.0",
+    "torch": "2.15.0+cu134",
+    "wandb": "0.31.0"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+    "cpu_count": 16,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "13.4"
+  }
+}

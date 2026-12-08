@@ -1,0 +1,10 @@
+[project]
+name = "cmapss-hpo"
+version = "0.1.0"
+description = "Controlled HPO study for turbofan RUL prediction on NASA C-MAPSS FD001 (MAE 551 final project)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]

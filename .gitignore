@@ -1,0 +1,19 @@
+# raw NASA files (download with scripts/download_data.py)
+data/raw/
+
+# local W&B run folders (the runs themselves live on wandb.ai)
+wandb/
+
+# only needed to continue an interrupted study; not part of the results
+results/studies/*.sampler.pkl
+results/studies/*.tmp
+results/logs/
+
+# dry runs
+results/rehearsal/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store

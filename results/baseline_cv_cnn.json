@@ -1,0 +1,65 @@
+{
+  "model": "cnn",
+  "config": "default",
+  "params": {
+    "n_conv_layers": 2,
+    "n_filters": 32,
+    "kernel_size": 5,
+    "dense_units": 64,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "batch_size": 256
+  },
+  "seed": 0,
+  "study_fingerprint": "6f7db1f8dd1d84e4",
+  "device": "cuda",
+  "cv_rmse": 15.857451139552328,
+  "cv_rmse_std": 0.9299901021339807,
+  "cv_mae": 11.902920406423485,
+  "fit_time_s": 20.40893779997714,
+  "fold_rmse": [
+    16.50332164759825,
+    16.724549638171734,
+    14.091684113238763,
+    15.93134862426025,
+    16.03635167449264
+  ],
+  "fold_mae": [
+    12.76611520754222,
+    12.608103503212938,
+    10.65643827931067,
+    12.133644189249289,
+    11.350300852802302
+  ],
+  "best_epochs": [
+    7,
+    6,
+    9,
+    7,
+    5
+  ],
+  "median_best_epoch": 7,
+  "n_diverged_folds": 0,
+  "utc": "2026-11-20T08:40:30+00:00",
+  "git_commit": "acef066",
+  "git_dirty": false,
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "optuna": "5.0.0",
+    "torch": "2.15.0+cu134",
+    "wandb": "0.31.0"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+    "cpu_count": 16,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "13.4"
+  }
+}
